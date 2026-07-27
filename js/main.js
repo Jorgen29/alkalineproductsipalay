@@ -4,7 +4,7 @@ const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0Z2NlZW56ZnN2eXl0dG50YmtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxMTQ2ODAsImV4cCI6MjEwMDY5MDY4MH0.WWvpOZth7cY_S7UbW88BubtN5jKv42eVumTxo7jE49E";
 
 // Resend Configuration
-const RESEND_API_KEY = "re_491dbrXN_Pi74v1XjAmh7HzKGvbYGv6SP"; // Replace with your Resend Key
+
 const RECEIVER_EMAIL = "jorgenbacolodjr@gmail.com";
 
 var supabase = window.supabase
