@@ -160,75 +160,134 @@
       </div>
     </section>
 
-    <!-- Product Detail & Inquiry Modal -->
-    <div class="modal-overlay" id="productModal">
-      <div class="modal-container">
-        <button class="modal-close" id="closeModalBtn">&times;</button>
+    <!-- PRODUCT DETAIL & INQUIRY MODAL -->
+    <div id="productModal" class="modal">
+      <div class="modal-content">
+        <!-- Floating Close Button -->
+        <button id="closeModalBtn" class="close-btn" aria-label="Close modal">
+          &times;
+        </button>
 
-        <!-- Left Side: Product Display -->
-        <div class="modal-left">
-          <img id="modalImg" src="" alt="Product Image" />
-          <h3 id="modalTitle">Product Title</h3>
-          <span class="modal-price" id="modalPrice">₱0.00</span>
-          <p class="modal-desc" id="modalDesc">
-            Detailed product description goes here...
-          </p>
-        </div>
+        <div class="modal-body">
+          <div class="modal-img-container">
+            <img id="modalImg" src="" alt="Product Image" />
+          </div>
+          <div class="modal-info">
+            <h2
+              id="modalTitle"
+              style="
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin-bottom: 0.25rem;
+                color: var(--dark);
+              "
+            ></h2>
+            <p
+              id="modalPrice"
+              class="modal-price"
+              style="
+                font-size: 1.1rem;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 0.5rem;
+              "
+            ></p>
+            <p
+              id="modalDesc"
+              style="
+                font-size: 0.85rem;
+                color: var(--gray);
+                margin-bottom: 1rem;
+                line-height: 1.4;
+              "
+            ></p>
 
-        <!-- Right Side: Contact / Inquiry Form -->
-        <div class="modal-right">
-          <h3>Product Inquiry Form</h3>
-          <p class="form-subtext">
-            Fill in your details below and we will contact you immediately
-            regarding this product!
-          </p>
+            <!-- Inquiry Form -->
+            <form
+              id="inquiryForm"
+              style="display: flex; flex-direction: column; gap: 0.75rem"
+            >
+              <h4
+                style="
+                  font-size: 0.95rem;
+                  font-weight: 600;
+                  color: var(--dark);
+                  border-top: 1px solid #e2e8f0;
+                  padding-top: 0.75rem;
+                "
+              >
+                Submit Your Inquiry
+              </h4>
 
-          <form id="inquiryForm">
-            <div class="form-group">
-              <label for="userName">Full Name *</label>
               <input
                 type="text"
                 id="userName"
-                placeholder="Juan Dela Cruz"
+                placeholder="Your Full Name *"
                 required
+                style="
+                  padding: 0.6rem 0.8rem;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 8px;
+                  font-size: 0.9rem;
+                "
               />
-            </div>
 
-            <div class="form-group">
-              <label for="userEmail">Email Address *</label>
               <input
                 type="email"
                 id="userEmail"
-                placeholder="juan@example.com"
+                placeholder="Your Email Address *"
                 required
+                style="
+                  padding: 0.6rem 0.8rem;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 8px;
+                  font-size: 0.9rem;
+                "
               />
-            </div>
 
-            <div class="form-group">
-              <label for="userContact">Contact Number *</label>
               <input
                 type="tel"
                 id="userContact"
-                placeholder="0912 345 6789"
+                placeholder="Contact / Phone Number *"
                 required
+                style="
+                  padding: 0.6rem 0.8rem;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 8px;
+                  font-size: 0.9rem;
+                "
               />
-            </div>
 
-            <div class="form-group">
-              <label for="userFacebook"
-                >Facebook Profile / Name (Optional)</label
-              >
               <input
                 type="text"
                 id="userFacebook"
-                placeholder="fb.com/yourprofile or Name"
+                placeholder="Facebook Profile Link (Optional)"
+                style="
+                  padding: 0.6rem 0.8rem;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 8px;
+                  font-size: 0.9rem;
+                "
               />
-            </div>
 
-            <button type="submit" id="submitBtn" class="submit-btn">
-              Send Inquiry
-            </button>
-          </form>
+              <button
+                type="submit"
+                id="submitBtn"
+                style="
+                  background: var(--primary);
+                  color: #fff;
+                  border: none;
+                  padding: 0.75rem;
+                  border-radius: 8px;
+                  font-weight: 600;
+                  cursor: pointer;
+                  margin-top: 0.5rem;
+                "
+              >
+                Send Inquiry
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
