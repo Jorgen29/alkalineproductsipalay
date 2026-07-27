@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - 4J Bacolod</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- SweetAlert2 CSS & JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Reusing Main CSS + Dashboard Specific Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Admin UI Overlays & Custom Layouts */
+      .admin-login-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--dark) 100%
+        );
+        padding: 1.5rem;
+      }
+
+      .login-card {
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+
+      .login-card h2 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .login-card p {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Dashboard Container - Hidden by default */
+      #dashboardScreen {
+        display: none;
+      }
+
+      .dashboard-container {
+        padding-top: 6rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        padding-bottom: 3rem;
+      }
+
+      /* Admin Header Nav */
+      .admin-nav {
+        background: var(--white);
+        box-shadow: var(--shadow);
+        padding: 1rem 2rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .admin-tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 0.5rem;
+      }
+
+      .tab-btn {
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--gray);
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        color: var(--white);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* Dashboard Data Tables */
+      .data-table-container {
+        background: var(--white);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow-x: auto;
+        padding: 1.5rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.9rem;
+      }
+
+      th {
+        background: var(--light);
+        color: var(--dark);
+        font-weight: 700;
+      }
+
+      tr:hover {
+        background: rgba(24, 128, 202, 0.03);
+      }
+
+      .stats-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat-card {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        background: rgba(24, 128, 202, 0.1);
+        color: var(--primary-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+      }
+
+      .logout-btn {
+        background: #ef4444;
+        color: var(--white);
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .logout-btn:hover {
+        background: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SECTION 1: LOGIN FORM -->
+    <div class="admin-login-wrapper" id="loginScreen">
+      <div class="login-card">
+        <div class="logo" style="justify-content: center; margin-bottom: 1rem">
+          <i class="fa-solid fa-droplet" style="color: var(--accent)"></i> 4J
+          BACOLOD
+        </div>
+        <h2>Admin Login</h2>
+        <p>Enter your credentials to access the management portal</p>
+
+        <form id="adminLoginForm">
+          <div class="form-group" style="text-align: left">
+            <label for="adminEmail">Email Address</label>
+            <input
+              type="email"
+              id="adminEmail"
+              placeholder="admin@4jbacolod.com"
+              required
+            />
+          </div>
+          <div class="form-group" style="text-align: left">
+            <label for="adminPassword">Password</label>
+            <input
+              type="password"
+              id="adminPassword"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            id="loginBtn"
+            class="submit-btn"
+            style="margin-top: 1rem"
+          >
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ADMIN DASHBOARD (Completely hidden until login) -->
+    <div id="dashboardScreen">
+      <nav class="admin-nav">
+        <div class="logo">
+          <i class="fa-solid fa-droplet"></i> 4J BACOLOD ADMIN
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </nav>
+
+      <div class="dashboard-container">
+        <!-- Metrics Overview -->
+        <div class="stats-cards">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h3 id="statInquiries">0</h3>
+              <small style="color: var(--gray)">Total Inquiries</small>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <h3 id="statCustomers">0</h3>
+              <small style="color: var(--gray)">Unique Customers</small>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            <div>
+              <h3>3</h3>
+              <small style="color: var(--gray)">Active Products</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="switchTab('inquiries')">
+            <i class="fa-solid fa-list-check"></i> Inquiries
+          </button>
+          <button class="tab-btn" onclick="switchTab('customers')">
+            <i class="fa-solid fa-users"></i> Customers
+          </button>
+          <button class="tab-btn" onclick="switchTab('products')">
+            <i class="fa-solid fa-boxes-stacked"></i> Products Showcase
+          </button>
+        </div>
+
+        <!-- TAB 1: INQUIRIES -->
+        <div id="inquiriesTab" class="tab-content active">
+          <div class="data-table-container">
+            <h3>Customer Inquiries</h3>
+            <p
+              style="
+                color: var(--gray);
+                font-size: 0.85rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Real-time submissions from product pages
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Customer Name</th>
+                  <th>Contact</th>
+                  <th>Email</th>
+                  <th>Facebook</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inquiriesTableBody">
+                <tr>
+                  <td
+                    colspan="6"
+                    style="text-align: center; color: var(--gray)"
+                  >
+                    Loading inquiries...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: CUSTOMERS -->
+        <div id="customersTab" class="tab-content">
+          <div class="data-table-container">
+            <h3>Customer Directory</h3>
+            <p
+              style="
+                color: var(--gray);
+                font-size: 0.85rem;
+                margin-bottom: 1rem;
+              "
+            >
+              Unique customers derived from past inquiries
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Contact Number</th>
+                  <th>Facebook Profile</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <tr>
+                  <td
+                    colspan="4"
+                    style="text-align: center; color: var(--gray)"
+                  >
+                    Loading customers...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: PRODUCTS SHOWCASE -->
+        <div id="productsTab" class="tab-content">
+          <div class="data-table-container">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1rem;
+              "
+            >
+              <div>
+                <h3>Active Showcase Products</h3>
+                <p style="color: var(--gray); font-size: 0.85rem">
+                  Products currently listed on the website landing page
+                </p>
+              </div>
+              <button
+                onclick="addProduct()"
+                style="
+                  background: var(--primary);
+                  color: #fff;
+                  border: none;
+                  padding: 0.6rem 1.2rem;
+                  border-radius: 8px;
+                  font-weight: 600;
+                  cursor: pointer;
+                "
+              >
+                <i class="fa-solid fa-plus"></i> Add Product
+              </button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product Name</th>
+                  <th>Price</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr>
+                  <td
+                    colspan="5"
+                    style="text-align: center; color: var(--gray)"
+                  >
+                    Loading products...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- External Admin JS -->
+    <script src="js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4J Bacolod Alkaline Products</title>
+
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Supabase JS Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header>
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <i class="fa-solid fa-droplet"></i>
+          4J BACOLOD
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <a href="#contact" class="nav-btn">Get in Touch</a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Drink to Your Health & Vitality</h1>
+        <p>
+          Welcome to <strong>4J Bacolod Alkaline Products</strong>. Experience
+          the pure, refreshing power of natural alkaline water right here in
+          Sipalay. Hydrate faster, balance your body's pH, and feel revitalized
+          every day.
+        </p>
+        <div class="btn-group">
+          <a href="#products" class="btn btn-primary"
+            >Explore Products <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <img
+          src="assets/hero.jpg"
+          alt="Victory Global Alkaline Water Bottle"
+          class="hero-image"
+        />
+        <div class="badge-float">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <strong style="display: block; color: var(--dark)"
+              >pH 9.5+ Balance</strong
+            >
+            <small style="color: var(--gray)">Optimal Hydration</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Showcase Section -->
+    <section class="products" id="products">
+      <div class="section-title">
+        <h2>Our Premium Showcase</h2>
+        <p>Click on any product to view full details and submit an inquiry</p>
+      </div>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div
+          class="product-card"
+          data-title="Victory Global Alkaline Water (1L)"
+          data-price="₱50.00"
+          data-desc="Pure, pristine natural alkaline water bottled with pH 9.5+ mineral balance for everyday wellness. Carefully sourced to deliver essential micro-clustered minerals that promote optimal cell hydration and restore balance to your body's natural pH levels."
+          data-img="f396e514-d1d8-44e0-814c-b2be12beeb9b.jpg"
+        >
+          <img
+            src="assets/hero.jpg"
+            alt="Victory Global Alkaline Water"
+            class="product-img"
+          />
+          <div class="product-info">
+            <div class="product-title">Victory Global Alkaline Water (1L)</div>
+            <p class="product-desc">
+              Pure, pristine natural alkaline water bottled with pH 9.5+ mineral
+              balance for everyday wellness.
+            </p>
+            <div class="product-price-row">
+              <span class="price">₱50.00</span>
+              <span class="badge">Click for Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div
+          class="product-card"
+          data-title="pH Boost Alkaline Drops"
+          data-price="₱850.00"
+          data-desc="Turn any standard glass of drinking water into high-pH alkaline water instantly wherever you go. Formulated with concentrated alkaline minerals including potassium, magnesium, and calcium."
+          data-img="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"
+            alt="Alkaline Drops"
+            class="product-img"
+          />
+          <div class="product-info">
+            <div class="product-title">pH Boost Alkaline Drops</div>
+            <p class="product-desc">
+              Turn any standard glass of drinking water into high-pH alkaline
+              water instantly wherever you go.
+            </p>
+            <div class="product-price-row">
+              <span class="price">₱850.00</span>
+              <span class="badge">Click for Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div
+          class="product-card"
+          data-title="Eco Alkaline Insulated Flask"
+          data-price="₱1,200.00"
+          data-desc="Double-wall insulated stainless steel bottle featuring an integrated replaceable alkaline filter cartridge. Keeps water cold for up to 24 hours while continually infusing essential alkaline minerals."
+          data-img="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80"
+            alt="Stainless Steel Flask"
+            class="product-img"
+          />
+          <div class="product-info">
+            <div class="product-title">Eco Alkaline Insulated Flask</div>
+            <p class="product-desc">
+              Double-wall insulated bottle featuring an integrated replaceable
+              alkaline filter cartridge.
+            </p>
+            <div class="product-price-row">
+              <span class="price">₱1,200.00</span>
+              <span class="badge">Click for Details</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Detail & Inquiry Modal -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal-container">
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+
+        <!-- Left Side: Product Display -->
+        <div class="modal-left">
+          <img id="modalImg" src="" alt="Product Image" />
+          <h3 id="modalTitle">Product Title</h3>
+          <span class="modal-price" id="modalPrice">₱0.00</span>
+          <p class="modal-desc" id="modalDesc">
+            Detailed product description goes here...
+          </p>
+        </div>
+
+        <!-- Right Side: Contact / Inquiry Form -->
+        <div class="modal-right">
+          <h3>Product Inquiry Form</h3>
+          <p class="form-subtext">
+            Fill in your details below and we will contact you immediately
+            regarding this product!
+          </p>
+
+          <form id="inquiryForm">
+            <div class="form-group">
+              <label for="userName">Full Name *</label>
+              <input
+                type="text"
+                id="userName"
+                placeholder="Juan Dela Cruz"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="userEmail">Email Address *</label>
+              <input
+                type="email"
+                id="userEmail"
+                placeholder="juan@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="userContact">Contact Number *</label>
+              <input
+                type="tel"
+                id="userContact"
+                placeholder="0912 345 6789"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="userFacebook"
+                >Facebook Profile / Name (Optional)</label
+              >
+              <input
+                type="text"
+                id="userFacebook"
+                placeholder="fb.com/yourprofile or Name"
+              />
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact / Footer Section -->
+    <footer id="contact">
+      <div class="footer-content">
+        <div class="footer-col">
+          <div class="logo" style="color: var(--white); margin-bottom: 1rem">
+            <i class="fa-solid fa-droplet" style="color: var(--accent)"></i> 4J
+            BACOLOD
+          </div>
+          <p style="color: var(--gray); font-size: 0.9rem">
+            Empowering healthier lives in Bacolod City through advanced
+            hydration and top-tier alkaline products.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products Showcase</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact & Inquiries</h4>
+          <ul>
+            <li>
+              <a href="#"
+                ><i class="fa-solid fa-location-dot"></i> Bacolod City, Negros
+                Occidental</a
+              >
+            </li>
+            <li>
+              <a href="#"
+                ><i class="fa-solid fa-envelope"></i> info@4jbacolod.com</a
+              >
+            </li>
+            <li>
+              <a href="#"><i class="fa-solid fa-phone"></i> +63 912 345 6789</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 4J Bacolod Alkaline Products. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- External JS -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
