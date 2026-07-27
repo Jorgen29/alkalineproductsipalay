@@ -3,6 +3,10 @@ const SUPABASE_URL = "https://btgceenzfsvyyttntbkg.supabase.co";
 const SUPABASE_ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0Z2NlZW56ZnN2eXl0dG50YmtnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUxMTQ2ODAsImV4cCI6MjEwMDY5MDY4MH0.WWvpOZth7cY_S7UbW88BubtN5jKv42eVumTxo7jE49E";
 
+// Resend Configuration
+const RESEND_API_KEY = "re_491dbrXN_Pi74v1XjAmh7HzKGvbYGv6SP"; // Replace with your Resend Key
+const RECEIVER_EMAIL = "jorgenbacolodjr@gmail.com";
+
 var supabase = window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
@@ -45,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
-  // Handle Form Submission with SweetAlert2
+  // Handle Form Submission with Supabase
   if (inquiryForm) {
     inquiryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -64,7 +68,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       try {
         if (!supabase) throw new Error("Supabase client is not loaded.");
 
-        const { error } = await supabase.from("inquiries").insert([
+        // Insert Inquiry into Supabase (Supabase Trigger will automatically send the email)
+        const { error: dbError } = await supabase.from("inquiries").insert([
           {
             product_name: productName,
             product_price: productPrice,
@@ -75,7 +80,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           },
         ]);
 
-        if (error) throw error;
+        if (dbError) throw dbError;
 
         // Reset form & close modal
         inquiryForm.reset();
@@ -105,6 +110,44 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
+// Helper function to send email via Resend REST API
+async function sendResendEmail(data) {
+  try {
+    const emailHtml = `
+      <h2>New Inquiry - 4J Bacolod Alkaline Products</h2>
+      <p><strong>Product:</strong> ${data.productName} (${data.productPrice})</p>
+      <hr />
+      <h3>Customer Contact Details:</h3>
+      <ul>
+        <li><strong>Name:</strong> ${data.customerName}</li>
+        <li><strong>Email:</strong> ${data.customerEmail}</li>
+        <li><strong>Contact Number:</strong> ${data.customerContact}</li>
+        <li><strong>Facebook:</strong> ${data.customerFacebook}</li>
+      </ul>
+    `;
+
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+      },
+      body: JSON.stringify({
+        from: "4J Bacolod Inquiries <onboarding@resend.dev>",
+        to: [RECEIVER_EMAIL],
+        subject: `New Inquiry from ${data.customerName} - ${data.productName}`,
+        html: emailHtml,
+      }),
+    });
+  } catch (err) {
+    // Log silently without breaking the user experience
+    console.warn(
+      "Browser environment blocked direct Resend email dispatch:",
+      err,
+    );
+  }
+}
+
 // Fetch & render products dynamically from Supabase database
 async function loadLandingProducts() {
   const productGrid = document.querySelector(".product-grid");
@@ -123,7 +166,6 @@ async function loadLandingProducts() {
       return;
     }
 
-    // Render product cards dynamically
     productGrid.innerHTML = products
       .map(
         (prod) => `
@@ -145,7 +187,6 @@ async function loadLandingProducts() {
       )
       .join("");
 
-    // Attach click listeners to newly created product cards
     document.querySelectorAll(".product-card").forEach((card) => {
       card.addEventListener("click", () => {
         const title = card.getAttribute("data-title");
@@ -169,7 +210,6 @@ async function loadLandingProducts() {
   }
 }
 
-// Helper utility to safely escape HTML attributes
 function escapeHtml(str) {
   if (!str) return "";
   return str
